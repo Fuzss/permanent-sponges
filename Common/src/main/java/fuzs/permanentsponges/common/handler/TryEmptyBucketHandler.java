@@ -92,7 +92,7 @@ public class TryEmptyBucketHandler {
                     level,
                     blockPos,
                     blockState,
-                    fluid);
+                    fluid.defaultFluidState());
             if (!canPlaceFluidInsideBlock) {
                 return hitResult != null && emptyContents(player,
                         level,

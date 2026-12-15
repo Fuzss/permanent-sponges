@@ -4,15 +4,13 @@ import fuzs.permanentsponges.common.PermanentSponges;
 import fuzs.permanentsponges.common.world.item.HandheldSpongeItem;
 import fuzs.permanentsponges.common.world.level.block.PermanentSpongeBlock;
 import fuzs.permanentsponges.common.world.level.block.SpongeMaterial;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.Holder;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -23,14 +21,14 @@ public class ModRegistry {
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_YELLOW)
                     .strength(0.6F)
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .randomTicks());
     public static final Holder.Reference<Block> MAGMATIC_SPONGE_BLOCK = REGISTRIES.registerBlock("magmatic_sponge_block",
             (BlockBehaviour.Properties properties) -> new PermanentSpongeBlock(SpongeMaterial.MAGMATIC, properties),
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_YELLOW)
                     .strength(0.6F)
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .randomTicks());
     public static final Holder.Reference<Item> AQUEOUS_SPONGE_BLOCK_ITEM = REGISTRIES.registerBlockItem(
             AQUEOUS_SPONGE_BLOCK);
@@ -49,9 +47,6 @@ public class ModRegistry {
     public static final Holder.Reference<PoiType> MAGMATIC_SPONGE_POI_TYPE = REGISTRIES.registerPoiType(
             "magmatic_sponge",
             MAGMATIC_SPONGE_BLOCK);
-
-    static final TagFactory TAGS = TagFactory.make(PermanentSponges.MOD_ID);
-    public static final TagKey<Block> PERMANENT_SPONGES_BLOCK_TAG = TAGS.registerBlockTag("permanent_sponges");
 
     public static void bootstrap() {
         // NO-OP

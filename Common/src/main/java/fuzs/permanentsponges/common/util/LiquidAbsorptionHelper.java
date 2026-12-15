@@ -2,7 +2,7 @@ package fuzs.permanentsponges.common.util;
 
 import com.google.common.base.Predicates;
 import fuzs.permanentsponges.common.services.CommonAbstractions;
-import fuzs.permanentsponges.common.init.ModRegistry;
+import fuzs.permanentsponges.common.init.ModTags;
 import fuzs.permanentsponges.common.world.level.block.SpongeMaterial;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -71,7 +71,7 @@ public class LiquidAbsorptionHelper {
     }
 
     private static void destroySpongeBlock(ServerLevel level, BlockPos blockPos) {
-        if (level.getBlockState(blockPos).is(ModRegistry.PERMANENT_SPONGES_BLOCK_TAG)) {
+        if (level.getBlockState(blockPos).is(ModTags.Blocks.PERMANENT_SPONGES_BLOCK_TAG)) {
             level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 3);
             level.levelEvent(LevelEvent.PARTICLES_WATER_EVAPORATING, blockPos, 0);
             level.playSound(null,
