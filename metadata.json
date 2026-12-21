@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.4",
+    "minecraft": "26.4.1",
     "mod": {
         "id": "permanentsponges",
         "group": "fuzs.permanentsponges",
         "name": "Permanent Sponges",
-        "version": "26.4.0",
+        "version": "26.4.1",
         "authors": [
             "Fuzs"
         ],
